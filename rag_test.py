@@ -132,7 +132,7 @@ result = query_pipeline.run(
     data={
         "text_embedder": {"text": question},
         "prompt_builder": {"question": question},
-        "retriever": {"top_k": 3},
+        "retriever": {"top_k": 5},
     },
     include_outputs_from={"retriever"},
 )

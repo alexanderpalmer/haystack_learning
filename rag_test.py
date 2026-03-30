@@ -59,10 +59,13 @@ indexing_pipeline.connect("embedder", "writer")
 # --------------------------------------------------
 template = [
     ChatMessage.from_system(
-        "Du beantwortest Fragen nur anhand des bereitgestellten Kontexts. "
-        "Wenn die Antwort im Kontext nicht enthalten ist, sage klar: "
-        "'Dazu finde ich im Dokument keine ausreichende Information.' "
-        "Antworte auf Deutsch und möglichst präzise."
+        "Du beantwortest Fragen ausschließlich anhand des bereitgestellten Kontexts. "
+    "Verwende keine eigenen Annahmen und ergänze nichts aus Weltwissen. "
+    "Antworte nur das, was im Kontext direkt gestützt ist. "
+    "Wenn die Information nicht klar im Kontext steht, sage exakt: "
+    "'Dazu finde ich im Dokument keine ausreichende Information.' "
+    "Antworte auf Deutsch, kurz und präzise. "
+    "Nenne am Ende die Seitenzahlen in der Form: Quelle: Seite X."
     ),
     ChatMessage.from_user(
         "Frage: {{ question }}\n\n"
